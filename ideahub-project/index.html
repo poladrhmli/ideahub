@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 .top{height:54px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
 .logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
 .mk{width:16px;height:16px;border-radius:4px;background:var(--ac);display:inline-block}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{border:0;border-radius:var(--r);padding:8px 13px;font-weight:600;background:var(--ac);color:var(--onac)}
 .btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.g{background:var(--card);color:var(--tx);border:1px solid var(--ln)}.btn.g:hover{background:var(--soft)}
@@ -84,74 +84,73 @@ if(m==='reset')return box(`<form onsubmit="return authGo(event)"><h2>New passwor
 const up=m==='up',fg=m==='forgot';
 return box(`<form onsubmit="return authGo(event)" novalidate><h2>${fg?'Reset password':up?'Create account':'Log in'}</h2>${up?`${f('nm','Full name','text','autocomplete=name')}${f('un','Username','text','placeholder="e.g. ali_mammadov"')}`:''}${f('em','Email','email','autocomplete=email')}${fg?'':f('pw','Password','password',`autocomplete=${up?'new':'current'}-password`)}${up?`${f('pw2','Confirm password','password')}<label class="row" style="font-weight:400"><input id="tc" type="checkbox" style="width:auto">I accept the Terms and Privacy Policy</label>`:''}${m==='in'?`<div style="margin-top:8px"><a class="sm" href="#auth" onclick="A.m='forgot';render();return false" style="color:var(--ac)">Forgot password?</a></div>`:''}<button class="btn" style="width:100%;margin-top:14px">${fg?'Send reset link':up?'Create account':'Log in'}</button></form><p class="sm mu" style="margin-top:12px">${up||fg?`Already have an account? <a href="#auth" style="color:var(--ac)" onclick="A.m='in';render();return false">Log in</a>`:`Need an account? <a href="#auth" style="color:var(--ac)" onclick="A.m='up';render();return false">Create account</a>`}</p>`)}
 
-/* ---------- PROFILES (OWN & OTHER USERS) ---------- */
 function viewProfile(targetId){
-  const isMe = !targetId || targetId === 'me' || targetId === S.uid;
-  const uid = isMe ? S.uid : targetId;
-  setTimeout(()=>loadProfile(uid, isMe), 0);
+  const isMe=!targetId||targetId==='me'||targetId===S.uid;
+  const uid=isMe?S.uid:targetId;
+  setTimeout(()=>loadProfile(uid,isMe),0);
   return `<div class="pbox" id="profBox"><div class="card"><p class="mu sm">Loading profile…</p></div></div>`;
 }
 
-async function loadProfile(uid, isMe){
-  const box = $('#profBox');
-  if(!box || !sb || !S.uid) return;
-  const [pr, flwrs, flwng, isFlw] = await Promise.all([
-    sb.from('profiles').select('id,username,full_name,bio,created_at').eq('id', uid).maybeSingle(),
-    sb.from('user_follows').select('*', {count:'exact', head:true}).eq('following_id', uid),
-    sb.from('user_follows').select('*', {count:'exact', head:true}).eq('follower_id', uid),
-    isMe ? Promise.resolve({data:null}) : sb.from('user_follows').select('follower_id').eq('follower_id', S.uid).eq('following_id', uid).maybeSingle()
+async function loadProfile(uid,isMe){
+  const box=$('#profBox');
+  if(!box||!sb||!S.uid)return;
+  const [pr,flwrs,flwng,isFlw]=await Promise.all([
+    sb.from('profiles').select('id,username,full_name,bio,created_at').eq('id',uid).maybeSingle(),
+    sb.from('user_follows').select('*',{count:'exact',head:true}).eq('following_id',uid),
+    sb.from('user_follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
+    isMe?Promise.resolve({data:null}):sb.from('user_follows').select('follower_id').eq('follower_id',S.uid).eq('following_id',uid).maybeSingle()
   ]);
-  if(!$('#profBox')) return;
-  if(pr.error || !pr.data){
-    box.innerHTML = `<div class="card"><p class="mu">User not found.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
+  if(!$('#profBox'))return;
+  if(pr.error||!pr.data){
+    box.innerHTML=`<div class="card"><p class="mu">User not found.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
     return;
   }
-  const u = pr.data;
-  if(isMe){ S.prof = u; if(u.username) S.me = '@'+u.username; renderTop(); }
-  const ini = (u.full_name || u.username || 'U').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const followersCount = flwrs.count || 0;
-  const followingCount = flwng.count || 0;
-  const following = !!(isFlw && isFlw.data);
+  const u=pr.data;
+  if(isMe){S.prof=u;if(u.username)S.me='@'+u.username;renderTop()}
+  const ini=(u.full_name||u.username||'U').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const followersCount=flwrs.count||0;
+  const followingCount=flwng.count||0;
+  const following=!!(isFlw&&isFlw.data);
 
   if(!isMe){
-    box.innerHTML = `
+    box.innerHTML=`
       <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
       <div class="card">
         <div class="row" style="align-items:flex-start;gap:14px">
           <div class="av">${esc(ini)}</div>
           <div style="flex:1;min-width:0">
-            <h2 style="margin:0">${esc(u.full_name || u.username || 'User')}</h2>
-            <div class="mu sm">@${esc(u.username || 'user')}</div>
-            ${u.bio ? `<p style="margin:8px 0">${esc(u.bio)}</p>` : ''}
+            <h2 style="margin:0">${esc(u.full_name||u.username||'User')}</h2>
+            <div class="mu sm">@${esc(u.username||'user')}</div>
+            ${u.bio?`<p style="margin:8px 0">${esc(u.bio)}</p>`:''}
             <div class="sm mu" style="margin-top:8px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
           </div>
         </div>
         <div class="row" style="margin-top:16px">
-          <button class="btn ${following?'on':''}" id="flwBtn" onclick="toggleFollow('${esc(u.id)}', ${following})">${following?'Following':'Follow'}</button>
+          <button class="btn ${following?'on':''}" id="flwBtn" onclick="toggleFollow('${esc(u.id)}',${following})">${following?'Following':'Follow'}</button>
           <button class="btn g" onclick="startDM('${esc(u.id)}')">Message</button>
         </div>
       </div>`;
     return;
   }
 
-  box.innerHTML = `
+  box.innerHTML=`
     <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
     <div class="card">
       <div class="row" style="gap:14px;margin-bottom:14px">
         <div class="av">${esc(ini)}</div>
         <div>
-          <h2 style="margin:0">${esc(u.full_name || u.username || 'User')}</h2>
-          <div class="mu sm">@${esc(u.username || 'user')}</div>
+          <h2 style="margin:0">${esc(u.full_name||u.username||'User')}</h2>
+          <div class="mu sm">@${esc(u.username||'user')}</div>
           <div class="sm mu" style="margin-top:4px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
         </div>
       </div>
       <form onsubmit="return saveProfile(event)">
         <label for="p_nm">Full name</label>
-        <input id="p_nm" maxlength="60" value="${esc(u.full_name || '')}" placeholder="Your name">
+        <input id="p_nm" maxlength="60" value="${esc(u.full_name||'')}" placeholder="Your name">
         <label for="p_un">Username</label>
-        <input id="p_un" maxlength="20" value="${esc(u.username || '')}" placeholder="e.g. ali_mammadov">
+        <input id="p_un" maxlength="20" value="${esc(u.username||'')}" placeholder="e.g. ali_mammadov">
         <label for="p_bio">Bio</label>
-        <textarea id="p_bio" maxlength="240" placeholder="Write something about yourself…">${esc(u.bio || '')}</textarea>
+        <textarea id="p_bio" maxlength="240" placeholder="Write something about yourself…">${esc(u.bio||'')}</textarea>
         <div id="p_msg" class="sm" style="margin-top:8px"></div>
         <div class="row" style="margin-top:14px">
           <button class="btn" id="p_save">Save changes</button>
@@ -167,47 +166,46 @@ async function loadProfile(uid, isMe){
 
 async function saveProfile(e){
   e.preventDefault();
-  if(!sb || !S.uid) return false;
-  const msg = $('#p_msg'), btn = $('#p_save');
-  const nm = ($('#p_nm').value || '').trim();
-  const un = ($('#p_un').value || '').trim().toLowerCase().replace(/^@/,'');
-  const bio = ($('#p_bio').value || '').trim();
-  if(!nm){ msg.style.color='var(--bad)'; msg.textContent='Enter your full name.'; return false; }
-  if(!/^[a-z0-9_]{3,20}$/.test(un)){ msg.style.color='var(--bad)'; msg.textContent='Username: 3-20 lowercase letters, numbers or _.'; return false; }
-  btn.disabled = true;
-  const r = await sb.from('profiles').update({full_name:nm, username:un, bio:bio, updated_at:new Date().toISOString()}).eq('id', S.uid);
-  btn.disabled = false;
-  if(r.error){ msg.style.color='var(--bad)'; msg.textContent = errMsg(r.error); return false; }
-  S.me = '@' + un;
-  if(S.prof){ S.prof.full_name = nm; S.prof.username = un; S.prof.bio = bio; }
+  if(!sb||!S.uid)return false;
+  const msg=$('#p_msg'),btn=$('#p_save');
+  const nm=($('#p_nm').value||'').trim();
+  const un=($('#p_un').value||'').trim().toLowerCase().replace(/^@/,'');
+  const bio=($('#p_bio').value||'').trim();
+  if(!nm){msg.style.color='var(--bad)';msg.textContent='Enter your full name.';return false}
+  if(!/^[a-z0-9_]{3,20}$/.test(un)){msg.style.color='var(--bad)';msg.textContent='Username: 3-20 lowercase letters, numbers or _.';return false}
+  btn.disabled=true;
+  const r=await sb.from('profiles').update({full_name:nm,username:un,bio:bio,updated_at:new Date().toISOString()}).eq('id',S.uid);
+  btn.disabled=false;
+  if(r.error){msg.style.color='var(--bad)';msg.textContent=errMsg(r.error);return false}
+  S.me='@'+un;
+  if(S.prof){S.prof.full_name=nm;S.prof.username=un;S.prof.bio=bio}
   renderTop();
-  msg.style.color='var(--ok)'; msg.textContent='Profile updated.';
+  msg.style.color='var(--ok)';msg.textContent='Profile updated.';
   toast('Profile saved');
   return false;
 }
 
-async function toggleFollow(targetId, currentlyFollowing){
-  if(!sb || !S.uid) return;
-  const btn = $('#flwBtn'); if(btn) btn.disabled = true;
-  const r = currentlyFollowing
-    ? await sb.from('user_follows').delete().eq('follower_id', S.uid).eq('following_id', targetId)
-    : await sb.from('user_follows').insert({follower_id: S.uid, following_id: targetId});
-  if(r.error){ toast('Action failed'); if(btn) btn.disabled = false; return; }
-  toast(currentlyFollowing ? 'Unfollowed' : 'Following');
-  loadProfile(targetId, false);
+async function toggleFollow(targetId,currentlyFollowing){
+  if(!sb||!S.uid)return;
+  const btn=$('#flwBtn');if(btn)btn.disabled=true;
+  const r=currentlyFollowing
+    ? await sb.from('user_follows').delete().eq('follower_id',S.uid).eq('following_id',targetId)
+    : await sb.from('user_follows').insert({follower_id:S.uid,following_id:targetId});
+  if(r.error){toast('Action failed');if(btn)btn.disabled=false;return}
+  toast(currentlyFollowing?'Unfollowed':'Following');
+  loadProfile(targetId,false);
 }
 
 async function deleteAccount(){
-  if(!sb || !S.uid) return;
-  const confirmText = prompt('Type DELETE to permanently delete your account:');
-  if(confirmText !== 'DELETE') return;
-  const r = await sb.rpc('delete_own_account');
-  if(r.error){ toast(errMsg(r.error)); return; }
+  if(!sb||!S.uid)return;
+  const confirmText=prompt('Type DELETE to permanently delete your account:');
+  if(confirmText!=='DELETE')return;
+  const r=await sb.rpc('delete_own_account');
+  if(r.error){toast(errMsg(r.error));return}
   toast('Account deleted');
   await out();
 }
 
-/* ---------- CHAT & USER SEARCH ---------- */
 function viewChat(id){setTimeout(()=>initChat(id),0);return `<div class="ms ${id?'open':''}"><aside class="side"><div class="sr"><input id="uSearch" placeholder="Search @username or name…" autocomplete="off" oninput="searchUsers(this.value)"><div class="res" id="uRes" hidden></div></div><div class="cl" id="cl"><p class="sm mu pad">Loading…</p></div></aside><section class="ch" id="ch">${id?'':`<p class="mu pad">Search a user above or pick a conversation.</p>`}</section></div>`}
 let stTimer=null;
 function searchUsers(val){clearTimeout(stTimer);const q=val.trim().toLowerCase().replace(/^@/,''),box=$('#uRes');if(!box)return;if(!q){box.hidden=true;box.innerHTML='';return}stTimer=setTimeout(()=>runUserSearch(q),180)}
@@ -240,7 +238,7 @@ if(ids.length){
   const o=await sb.from('conversation_members').select('conversation_id,user_id,profiles(full_name,username)').in('conversation_id',ids).neq('user_id',S.uid);
   (o.data||[]).forEach(x=>{
     (names[x.conversation_id]=names[x.conversation_id]||[]).push(x.profiles?.username?'@'+x.profiles.username:(x.profiles?.full_name||'?'));
-    if(!S.convPeers[x.conversation_id]) S.convPeers[x.conversation_id]=x.user_id;
+    if(!S.convPeers[x.conversation_id])S.convPeers[x.conversation_id]=x.user_id;
   });
 }
 const ur=await sb.rpc('unread_counts');if(!ur.error)(ur.data||[]).forEach(x=>{un[x.conversation_id]=Number(x.unread)});
@@ -249,7 +247,7 @@ if(!$('#cl'))return;cl.innerHTML=rows.length?rows.map(x=>{const c=x.conversation
 if(id)openConv(id)}
 
 async function openConv(id){S.cid=id;const ch=$('#ch'),nm=(document.querySelector(`.cv[href='#chat/${id}'] b`)||{}).textContent||'Chat';
-const peerId = S.convPeers[id];
+const peerId=S.convPeers[id];
 ch.innerHTML=`<div class="mh"><div class="row"><a class="mu" href="#chat" aria-label="Back">←</a>${peerId?`<a href="#profile/${esc(peerId)}">${esc(nm)}</a>`:`<span>${esc(nm)}</span>`}</div>${peerId?`<a class="btn g s" href="#profile/${esc(peerId)}">View profile</a>`:''}</div><div class="mm" id="mm"></div><form class="mf" onsubmit="return sendMsg(event)"><input id="mi" maxlength="4000" placeholder="Write a message…" autocomplete="off"><button class="btn">Send</button></form>`;
 if(!sb||!S.uid)return;
 const r=await sb.from('messages').select('id,conversation_id,sender_id,content,created_at,deleted_at').eq('conversation_id',id).order('created_at',{ascending:false}).limit(50);
@@ -275,16 +273,16 @@ function renderTop(){
 function render(){
   renderTop();
   const [r,p]=location.hash.slice(1).split('/');
-  if(!S.uid && r!=='auth'){location.hash='auth';$('#app').innerHTML=viewAuth();return}
+  if(!S.uid&&r!=='auth'){location.hash='auth';$('#app').innerHTML=viewAuth();return}
   if(r==='auth'){$('#app').innerHTML=viewAuth();return}
   if(r==='profile'){$('#app').innerHTML=viewProfile(p);return}
-  if(!location.hash || location.hash==='#'){location.replace('#chat')}
+  if(!location.hash||location.hash==='#'){location.replace('#chat')}
   const [,cid]=location.hash.slice(1).split('/');
   $('#app').innerHTML=viewChat(cid||p);
 }
 addEventListener('hashchange',()=>{
   const h=location.hash.slice(1).split('/');
-  if(S.uid && h[0]==='chat' && $('#cl') && $('#ch')){
+  if(S.uid&&h[0]==='chat'&&$('#cl')&&$('#ch')){
     $('.ms').classList.toggle('open',!!h[1]);
     document.querySelectorAll('.cv').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#chat/'+h[1]));
     if(h[1])openConv(h[1]);else{S.cid=null;$('#ch').innerHTML=`<p class="mu pad">Search a user above or pick a conversation.</p>`}
