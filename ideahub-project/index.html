@@ -1,20 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ChatHub</title><style>:root{--bg:#f6f6f9;--card:#fff;--tx:#17172b;--mu:#6b6b85;--ln:#e6e6ef;--ac:#4338ca;--soft:#eceafc;--onac:#fff;--ok:#12805c;--bad:#c2410c;--r:8px}@media(prefers-color-scheme:dark){:root{--bg:#0f0f17;--card:#171722;--tx:#e8e8f4;--mu:#9494b0;--ln:#272736;--ac:#8c80ff;--soft:#23214a;--onac:#12102e}}*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--tx);font:14.5px/1.5 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.top{height:54px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}.mk{width:16px;height:16px;border-radius:4px;background:var(--ac);display:inline-block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:var(--r);padding:8px 13px;font-weight:600;background:var(--ac);color:var(--onac)}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--ln)}.btn.s{padding:6px 10px;font-size:13px}input{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:var(--r);background:var(--card);color:var(--tx)}input:focus{outline:2px solid var(--ac);outline-offset:-1px}label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px}.wrap{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;max-width:1120px;width:100%;margin:0 auto}.auth{max-width:410px;width:100%;margin:24px auto}.ms{flex:1;min-height:0;display:grid;grid-template-columns:320px 1fr;background:var(--card);border:1px solid var(--ln);border-radius:10px;overflow:hidden}.side{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}.sr{padding:10px;border-bottom:1px solid var(--ln);position:relative}.res{position:absolute;left:10px;right:10px;top:52px;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);z-index:10;max-height:220px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}.rit{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--ln);cursor:pointer}.rit:last-child{border:0}.rit:hover{background:var(--soft)}.cl{flex:1;overflow:auto}.cv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln)}.cv.on,.cv:hover{background:var(--soft)}.cv b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cu{background:var(--ac);color:var(--onac);border-radius:9px;font-size:11px;padding:1px 6px;font-weight:600}.ch{display:flex;flex-direction:column;min-width:0;min-height:0}.mh{padding:11px 14px;border-bottom:1px solid var(--ln);font-weight:600;display:flex;align-items:center;gap:8px}.mm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px}.bb{max-width:75%;padding:8px 12px;border-radius:12px;background:var(--bg);align-self:flex-start;overflow-wrap:anywhere}.bb.me{align-self:flex-end;background:var(--ac);color:var(--onac)}.bb small{display:block;opacity:.7;font-size:11px;margin-top:2px}.bb.sending{opacity:.6}.bb.fail{outline:1px solid var(--bad)}.mf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.mu{color:var(--mu)}.sm{font-size:13px}.pad{padding:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:600;z-index:20}@media(max-width:760px){.ms{grid-template-columns:1fr}.ms.open .side{display:none}.ms:not(.open) .ch{display:none}}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ChatHub</title><style>
+:root{--bg:#f6f6f9;--card:#fff;--tx:#17172b;--mu:#6b6b85;--ln:#e6e6ef;--ac:#4338ca;--soft:#eceafc;--onac:#fff;--ok:#12805c;--bad:#c2410c;--r:8px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0f17;--card:#171722;--tx:#e8e8f4;--mu:#9494b0;--ln:#272736;--ac:#8c80ff;--soft:#23214a;--onac:#12102e}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:14.5px/1.5 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.top{height:54px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.mk{width:16px;height:16px;border-radius:4px;background:var(--ac);display:inline-block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.btn{border:0;border-radius:var(--r);padding:8px 13px;font-weight:600;background:var(--ac);color:var(--onac)}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--ln)}.btn.g:hover{background:var(--soft)}
+.btn.on{background:var(--soft);color:var(--ac);border:1px solid var(--ac)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.s{padding:6px 10px;font-size:13px}
+input,textarea{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:var(--r);background:var(--card);color:var(--tx)}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.wrap{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;max-width:1120px;width:100%;margin:0 auto}
+.auth{max-width:410px;width:100%;margin:24px auto}
+.pbox{max-width:540px;width:100%;margin:14px auto}
+.av{width:64px;height:64px;border-radius:50%;background:var(--ac);color:var(--onac);display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.ms{flex:1;min-height:0;display:grid;grid-template-columns:320px 1fr;background:var(--card);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.side{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
+.sr{padding:10px;border-bottom:1px solid var(--ln);position:relative}
+.res{position:absolute;left:10px;right:10px;top:52px;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);z-index:10;max-height:240px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.rit{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--ln)}
+.rit:last-child{border:0}.rit:hover{background:var(--soft)}
+.cl{flex:1;overflow:auto}
+.cv{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.cv.on,.cv:hover{background:var(--soft)}.cv b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cu{background:var(--ac);color:var(--onac);border-radius:9px;font-size:11px;padding:1px 6px;font-weight:600}
+.ch{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mh{padding:11px 14px;border-bottom:1px solid var(--ln);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.bb{max-width:75%;padding:8px 12px;border-radius:12px;background:var(--bg);align-self:flex-start;overflow-wrap:anywhere}
+.bb.me{align-self:flex-end;background:var(--ac);color:var(--onac)}
+.bb small{display:block;opacity:.7;font-size:11px;margin-top:2px}.bb.sending{opacity:.6}.bb.fail{outline:1px solid var(--bad)}
+.mf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}
+.mu{color:var(--mu)}.sm{font-size:13px}.pad{padding:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:600;z-index:20}
+@media(max-width:760px){.ms{grid-template-columns:1fr}.ms.open .side{display:none}.ms:not(.open) .ch{display:none}}
+</style></head><body>
 <header class="top"><a class="logo" href="#chat"><i class="mk"></i>ChatHub</a><div class="row" id="topAct"></div></header>
 <main class="wrap" id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 window.IDEAHUB_CONFIG={url:'https://woetukxngecmdwwnvzek.supabase.co',key:'sb_publishable_p7Zk4R_LoCE07AN9wiuWSQ_Fh50aVqJ'};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const home_=location.href.split('#')[0].split('?')[0];
 const CFG=window.IDEAHUB_CONFIG||{},sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true}}):null;
-const S={me:null,uid:null,prof:null,cid:null,ch:null,unread:0,demoUsers:[{id:'u_amina',username:'amina',full_name:'Amina Rahimova'},{id:'u_leo',username:'leomartins',full_name:'Leo Martins'},{id:'u_priya',username:'priya',full_name:'Priya Nair'},{id:'u_tomas',username:'tberg',full_name:'Tomas Berg'},{id:'u_sara',username:'saraok',full_name:'Sara Okafor'},{id:'u_kenji',username:'kenji',full_name:'Kenji Watanabe'}],demoConvs:[],demoMsgs:{}};
+const S={me:null,uid:null,prof:null,cid:null,ch:null,unread:0,convPeers:{}};
 let A={m:'in',email:'',cd:0,tm:null};
+
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2200)}
 function say(h,ok){const e=$('#am');if(e){e.innerHTML=h;e.style.color=ok?'var(--ok)':'var(--bad)'}}
-function errMsg(x){const m=(x&&x.message)||'';if(/invalid login/i.test(m))return'Wrong email or password.';if(/not confirmed/i.test(m))return'Verify your email before logging in.';if(/already|exists/i.test(m))return'This email is already registered.';if(/expired/i.test(m))return'Link expired. Request a new one.';if(/fetch|network/i.test(m))return'Network error. Try again.';return esc(m||'Error')}
+function errMsg(x){const m=(x&&x.message)||'';if(/invalid login/i.test(m))return'Wrong email or password.';if(/not confirmed/i.test(m))return'Verify your email before logging in.';if(/already|exists|duplicate|unique/i.test(m))return'This email or username is already taken.';if(/expired/i.test(m))return'Link expired. Request a new one.';if(/fetch|network/i.test(m))return'Network error. Try again.';return esc(m||'Error')}
 function cool(){A.cd=60;clearInterval(A.tm);A.tm=setInterval(()=>{A.cd--;const b=$('#rs');if(b){b.disabled=A.cd>0;b.textContent=A.cd>0?`Resend in ${A.cd}s`:'Resend email'}if(A.cd<=0)clearInterval(A.tm)},1000)}
 function goAuth(mode){A.m=mode;location.hash='auth';render()}
 async function out(){if(sb)await sb.auth.signOut();S.me=null;S.uid=null;S.prof=null;S.cid=null;A.m='in';location.hash='auth';render()}
+
 async function resend(){const em=A.email||($('#em')||{}).value||'';if(!sb)return say('Supabase not configured.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em))return say('Enter a valid email.');if(A.cd>0)return;const r=await sb.auth.resend({type:'signup',email:em,options:{emailRedirectTo:home_}});if(r.error)return say(errMsg(r.error));A.email=em;say('Verification email sent.',1);cool()}
 async function authGo(e){e.preventDefault();const g=i=>($('#'+i)||{}).value||'',m=A.m,em=g('em').trim(),pw=g('pw'),er=[];
 if(m==='reset'){if(pw.length<8)return say('Password must be at least 8 characters.');if(!sb)return say('Supabase not configured.');const r=await sb.auth.updateUser({password:pw});return r.error?say(errMsg(r.error)):(say('Password updated.',1),A.m='in',setTimeout(()=>{location.hash='chat';render()},700))}
@@ -22,11 +70,12 @@ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em))er.push('Enter a valid email.');
 if(m!=='forgot'&&pw.length<8)er.push('Password must be at least 8 characters.');
 if(m==='up'){const un=g('un').trim().toLowerCase().replace(/^@/,'');if(!g('nm').trim())er.push('Enter your full name.');if(!/^[a-z0-9_]{3,20}$/.test(un))er.push('Username: 3-20 lowercase letters, numbers or _.');if(pw!==g('pw2'))er.push('Passwords do not match.');if(!$('#tc').checked)er.push('Accept the terms to continue.')}
 if(er.length)return say(er.join('<br>'));
-if(!sb){const un=(g('un')||em.split('@')[0]||'user').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||'user';S.uid='local_'+un;S.me='@'+un;S.prof={id:S.uid,username:un,full_name:g('nm').trim()||un};location.hash='chat';render();return}
+if(!sb)return say('Supabase not configured.');
 say('Please wait…',1);
 try{if(m==='in'){const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;location.hash='chat'}
 else if(m==='up'){const un=g('un').trim().toLowerCase().replace(/^@/,'');const r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:g('nm').trim(),username:un},emailRedirectTo:home_}});if(r.error)throw r.error;if(r.data.user&&r.data.user.identities&&!r.data.user.identities.length)throw{message:'already registered'};A.m='verify';A.email=em;cool();render()}
 else{const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:home_});if(r.error)throw r.error;say('If the account exists, a reset link was sent.',1)}}catch(x){say(errMsg(x))}}
+
 function viewAuth(){const m=A.m,box=b=>`<div class="card auth">${b}<div id="am" class="sm" style="margin-top:10px" role="alert"></div></div>`,f=(id,lb,ty,ex='')=>`<label for="${id}">${lb}</label><input id="${id}" type="${ty}" ${ex}>`;
 if(m==='verify')return box(`<h2>Verify your email</h2><p class="mu sm">We sent a link to <b>${esc(A.email)}</b>. Open it to activate your account.</p><div class="row"><button class="btn" id="rs" ${A.cd>0?'disabled':''} onclick="resend()">Resend email</button><button class="btn g" onclick="goAuth('in')">Back to log in</button></div>`);
 if(m==='done')return box(`<h2>Email verified</h2><p class="sm mu">Your account is active.</p><a class="btn" href="#chat">Open messages</a>`);
@@ -34,46 +83,214 @@ if(m==='expired')return box(`<h2>Link expired</h2><p class="sm mu">Enter your em
 if(m==='reset')return box(`<form onsubmit="return authGo(event)"><h2>New password</h2>${f('pw','New password','password','minlength=8 autocomplete=new-password')}<button class="btn" style="margin-top:12px">Save password</button></form>`);
 const up=m==='up',fg=m==='forgot';
 return box(`<form onsubmit="return authGo(event)" novalidate><h2>${fg?'Reset password':up?'Create account':'Log in'}</h2>${up?`${f('nm','Full name','text','autocomplete=name')}${f('un','Username','text','placeholder="e.g. ali_mammadov"')}`:''}${f('em','Email','email','autocomplete=email')}${fg?'':f('pw','Password','password',`autocomplete=${up?'new':'current'}-password`)}${up?`${f('pw2','Confirm password','password')}<label class="row" style="font-weight:400"><input id="tc" type="checkbox" style="width:auto">I accept the Terms and Privacy Policy</label>`:''}${m==='in'?`<div style="margin-top:8px"><a class="sm" href="#auth" onclick="A.m='forgot';render();return false" style="color:var(--ac)">Forgot password?</a></div>`:''}<button class="btn" style="width:100%;margin-top:14px">${fg?'Send reset link':up?'Create account':'Log in'}</button></form><p class="sm mu" style="margin-top:12px">${up||fg?`Already have an account? <a href="#auth" style="color:var(--ac)" onclick="A.m='in';render();return false">Log in</a>`:`Need an account? <a href="#auth" style="color:var(--ac)" onclick="A.m='up';render();return false">Create account</a>`}</p>`)}
-function viewChat(id){setTimeout(()=>initChat(id),0);return `<div class="ms ${id?'open':''}"><aside class="side"><div class="sr"><input id="uSearch" placeholder="Search @username…" autocomplete="off" oninput="searchUsers(this.value)"><div class="res" id="uRes" hidden></div></div><div class="cl" id="cl"><p class="sm mu pad">Loading…</p></div></aside><section class="ch" id="ch">${id?'':`<p class="mu pad">Search a username above or pick a conversation.</p>`}</section></div>`}
+
+/* ---------- PROFILES (OWN & OTHER USERS) ---------- */
+function viewProfile(targetId){
+  const isMe = !targetId || targetId === 'me' || targetId === S.uid;
+  const uid = isMe ? S.uid : targetId;
+  setTimeout(()=>loadProfile(uid, isMe), 0);
+  return `<div class="pbox" id="profBox"><div class="card"><p class="mu sm">Loading profile…</p></div></div>`;
+}
+
+async function loadProfile(uid, isMe){
+  const box = $('#profBox');
+  if(!box || !sb || !S.uid) return;
+  const [pr, flwrs, flwng, isFlw] = await Promise.all([
+    sb.from('profiles').select('id,username,full_name,bio,created_at').eq('id', uid).maybeSingle(),
+    sb.from('user_follows').select('*', {count:'exact', head:true}).eq('following_id', uid),
+    sb.from('user_follows').select('*', {count:'exact', head:true}).eq('follower_id', uid),
+    isMe ? Promise.resolve({data:null}) : sb.from('user_follows').select('follower_id').eq('follower_id', S.uid).eq('following_id', uid).maybeSingle()
+  ]);
+  if(!$('#profBox')) return;
+  if(pr.error || !pr.data){
+    box.innerHTML = `<div class="card"><p class="mu">User not found.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
+    return;
+  }
+  const u = pr.data;
+  if(isMe){ S.prof = u; if(u.username) S.me = '@'+u.username; renderTop(); }
+  const ini = (u.full_name || u.username || 'U').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const followersCount = flwrs.count || 0;
+  const followingCount = flwng.count || 0;
+  const following = !!(isFlw && isFlw.data);
+
+  if(!isMe){
+    box.innerHTML = `
+      <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
+      <div class="card">
+        <div class="row" style="align-items:flex-start;gap:14px">
+          <div class="av">${esc(ini)}</div>
+          <div style="flex:1;min-width:0">
+            <h2 style="margin:0">${esc(u.full_name || u.username || 'User')}</h2>
+            <div class="mu sm">@${esc(u.username || 'user')}</div>
+            ${u.bio ? `<p style="margin:8px 0">${esc(u.bio)}</p>` : ''}
+            <div class="sm mu" style="margin-top:8px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn ${following?'on':''}" id="flwBtn" onclick="toggleFollow('${esc(u.id)}', ${following})">${following?'Following':'Follow'}</button>
+          <button class="btn g" onclick="startDM('${esc(u.id)}')">Message</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
+    <div class="card">
+      <div class="row" style="gap:14px;margin-bottom:14px">
+        <div class="av">${esc(ini)}</div>
+        <div>
+          <h2 style="margin:0">${esc(u.full_name || u.username || 'User')}</h2>
+          <div class="mu sm">@${esc(u.username || 'user')}</div>
+          <div class="sm mu" style="margin-top:4px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
+        </div>
+      </div>
+      <form onsubmit="return saveProfile(event)">
+        <label for="p_nm">Full name</label>
+        <input id="p_nm" maxlength="60" value="${esc(u.full_name || '')}" placeholder="Your name">
+        <label for="p_un">Username</label>
+        <input id="p_un" maxlength="20" value="${esc(u.username || '')}" placeholder="e.g. ali_mammadov">
+        <label for="p_bio">Bio</label>
+        <textarea id="p_bio" maxlength="240" placeholder="Write something about yourself…">${esc(u.bio || '')}</textarea>
+        <div id="p_msg" class="sm" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="p_save">Save changes</button>
+        </div>
+      </form>
+    </div>
+    <div class="card" style="margin-top:16px;border-color:var(--bad)">
+      <h3 style="margin:0 0 6px;color:var(--bad)">Delete account</h3>
+      <p class="sm mu" style="margin:0 0 12px">This permanently deletes your profile, messages and account. This action cannot be undone.</p>
+      <button class="btn bad s" onclick="deleteAccount()">Delete my account</button>
+    </div>`;
+}
+
+async function saveProfile(e){
+  e.preventDefault();
+  if(!sb || !S.uid) return false;
+  const msg = $('#p_msg'), btn = $('#p_save');
+  const nm = ($('#p_nm').value || '').trim();
+  const un = ($('#p_un').value || '').trim().toLowerCase().replace(/^@/,'');
+  const bio = ($('#p_bio').value || '').trim();
+  if(!nm){ msg.style.color='var(--bad)'; msg.textContent='Enter your full name.'; return false; }
+  if(!/^[a-z0-9_]{3,20}$/.test(un)){ msg.style.color='var(--bad)'; msg.textContent='Username: 3-20 lowercase letters, numbers or _.'; return false; }
+  btn.disabled = true;
+  const r = await sb.from('profiles').update({full_name:nm, username:un, bio:bio, updated_at:new Date().toISOString()}).eq('id', S.uid);
+  btn.disabled = false;
+  if(r.error){ msg.style.color='var(--bad)'; msg.textContent = errMsg(r.error); return false; }
+  S.me = '@' + un;
+  if(S.prof){ S.prof.full_name = nm; S.prof.username = un; S.prof.bio = bio; }
+  renderTop();
+  msg.style.color='var(--ok)'; msg.textContent='Profile updated.';
+  toast('Profile saved');
+  return false;
+}
+
+async function toggleFollow(targetId, currentlyFollowing){
+  if(!sb || !S.uid) return;
+  const btn = $('#flwBtn'); if(btn) btn.disabled = true;
+  const r = currentlyFollowing
+    ? await sb.from('user_follows').delete().eq('follower_id', S.uid).eq('following_id', targetId)
+    : await sb.from('user_follows').insert({follower_id: S.uid, following_id: targetId});
+  if(r.error){ toast('Action failed'); if(btn) btn.disabled = false; return; }
+  toast(currentlyFollowing ? 'Unfollowed' : 'Following');
+  loadProfile(targetId, false);
+}
+
+async function deleteAccount(){
+  if(!sb || !S.uid) return;
+  const confirmText = prompt('Type DELETE to permanently delete your account:');
+  if(confirmText !== 'DELETE') return;
+  const r = await sb.rpc('delete_own_account');
+  if(r.error){ toast(errMsg(r.error)); return; }
+  toast('Account deleted');
+  await out();
+}
+
+/* ---------- CHAT & USER SEARCH ---------- */
+function viewChat(id){setTimeout(()=>initChat(id),0);return `<div class="ms ${id?'open':''}"><aside class="side"><div class="sr"><input id="uSearch" placeholder="Search @username or name…" autocomplete="off" oninput="searchUsers(this.value)"><div class="res" id="uRes" hidden></div></div><div class="cl" id="cl"><p class="sm mu pad">Loading…</p></div></aside><section class="ch" id="ch">${id?'':`<p class="mu pad">Search a user above or pick a conversation.</p>`}</section></div>`}
 let stTimer=null;
 function searchUsers(val){clearTimeout(stTimer);const q=val.trim().toLowerCase().replace(/^@/,''),box=$('#uRes');if(!box)return;if(!q){box.hidden=true;box.innerHTML='';return}stTimer=setTimeout(()=>runUserSearch(q),180)}
-async function runUserSearch(q){const box=$('#uRes');if(!box)return;let list=[];
-if(sb&&S.uid){const r=await sb.from('profiles').select('id,username,full_name').ilike('username',`%${q}%`).neq('id',S.uid).limit(10);if(!r.error)list=r.data||[]}
-if(!list.length&&!sb){list=S.demoUsers.filter(u=>u.id!==S.uid&&(u.username.toLowerCase().includes(q)||(u.full_name||'').toLowerCase().includes(q))).slice(0,10)}
-if(!$('#uRes'))return;box.hidden=false;box.innerHTML=list.length?list.map(u=>`<div class="rit" onclick="startDM('${esc(u.id)}','${esc(u.username)}','${esc(u.full_name||u.username)}')"><div><b>@${esc(u.username)}</b><div class="sm mu">${esc(u.full_name||'')}</div></div><span class="btn s">Message</span></div>`).join(''):`<div class="sm mu pad">No user "@${esc(q)}" found.</div>`}
-async function startDM(otherId,uname,fname){const box=$('#uRes'),inp=$('#uSearch');if(box){box.hidden=true;box.innerHTML=''}if(inp)inp.value='';
-if(!sb){let c=S.demoConvs.find(x=>x.otherId===otherId);if(!c){c={id:'dm_'+otherId,otherId,title:(fname?fname+' ':'')+'(@'+uname+')',updated_at:new Date().toISOString()};S.demoConvs.unshift(c);S.demoMsgs[c.id]=S.demoMsgs[c.id]||[]}location.hash='chat/'+c.id;return}
-const r=await sb.rpc('start_direct_conversation',{other:otherId});if(r.error)return toast(/blocked/.test(r.error.message)?'Cannot message this user.':'Could not start chat.');if(r.data)location.hash='chat/'+r.data}
-async function initChat(id){const cl=$('#cl');if(!cl)return;
-if(!sb){const rows=[...S.demoConvs].sort((a,b)=>b.updated_at.localeCompare(a.updated_at));cl.innerHTML=rows.length?rows.map(c=>`<a class="cv ${c.id===id?'on':''}" href="#chat/${c.id}"><b>${esc(c.title)}</b><span class="sm mu">${new Date(c.updated_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</span></a>`).join(''):`<p class="sm mu pad">No chats yet. Search a username to start one.</p>`;if(id)openConv(id);return}
+async function runUserSearch(q){
+  const box=$('#uRes');if(!box||!sb||!S.uid)return;
+  const r=await sb.from('profiles').select('id,username,full_name').or(`username.ilike.%${q}%,full_name.ilike.%${q}%`).neq('id',S.uid).limit(10);
+  if(!$('#uRes'))return;box.hidden=false;
+  if(r.error){box.innerHTML=`<div class="sm mu pad">Search error.</div>`;return}
+  const list=r.data||[];
+  box.innerHTML=list.length?list.map(u=>`
+    <div class="rit">
+      <a href="#profile/${esc(u.id)}" onclick="$('#uRes').hidden=true;$('#uSearch').value=''" style="flex:1;min-width:0">
+        <b>@${esc(u.username||'user')}</b>
+        <div class="sm mu">${esc(u.full_name||'')}</div>
+      </a>
+      <div class="row" style="flex-wrap:nowrap">
+        <a class="btn g s" href="#profile/${esc(u.id)}" onclick="$('#uRes').hidden=true;$('#uSearch').value=''">Profile</a>
+        <button class="btn s" onclick="startDM('${esc(u.id)}')">Chat</button>
+      </div>
+    </div>`).join(''):`<div class="sm mu pad">No user "${esc(q)}" found.</div>`;
+}
+
+async function startDM(otherId){const box=$('#uRes'),inp=$('#uSearch');if(box){box.hidden=true;box.innerHTML=''}if(inp)inp.value='';if(!sb||!S.uid)return goAuth('in');const r=await sb.rpc('start_direct_conversation',{other:otherId});if(r.error)return toast(/blocked/.test(r.error.message)?'Cannot message this user.':'Could not start chat.');if(r.data)location.hash='chat/'+r.data}
+
+async function initChat(id){const cl=$('#cl');if(!cl)return;if(!sb||!S.uid){cl.innerHTML=`<p class="sm pad"><a href="#auth" style="color:var(--ac)">Log in</a></p>`;return}
 const r=await sb.from('conversation_members').select('conversation_id,conversations(type,title,updated_at)').eq('user_id',S.uid).is('deleted_at',null).eq('is_archived',false);
 if(!$('#cl'))return;if(r.error){cl.innerHTML=`<p class="sm pad" style="color:var(--bad)">Failed to load chats.</p>`;return}
-const ids=r.data.map(x=>x.conversation_id),names={},un={};
-if(ids.length){const o=await sb.from('conversation_members').select('conversation_id,profiles(full_name,username)').in('conversation_id',ids).neq('user_id',S.uid);(o.data||[]).forEach(x=>{(names[x.conversation_id]=names[x.conversation_id]||[]).push(x.profiles?.username?'@'+x.profiles.username:(x.profiles?.full_name||'?'))})}
+const ids=r.data.map(x=>x.conversation_id),names={},un={};S.convPeers={};
+if(ids.length){
+  const o=await sb.from('conversation_members').select('conversation_id,user_id,profiles(full_name,username)').in('conversation_id',ids).neq('user_id',S.uid);
+  (o.data||[]).forEach(x=>{
+    (names[x.conversation_id]=names[x.conversation_id]||[]).push(x.profiles?.username?'@'+x.profiles.username:(x.profiles?.full_name||'?'));
+    if(!S.convPeers[x.conversation_id]) S.convPeers[x.conversation_id]=x.user_id;
+  });
+}
 const ur=await sb.rpc('unread_counts');if(!ur.error)(ur.data||[]).forEach(x=>{un[x.conversation_id]=Number(x.unread)});
 const rows=r.data.sort((a,b)=>(b.conversations?.updated_at||'').localeCompare(a.conversations?.updated_at||''));
-if(!$('#cl'))return;cl.innerHTML=rows.length?rows.map(x=>{const c=x.conversations||{},nm=c.type==='group'?(c.title||'Group'):(names[x.conversation_id]||['?']).join(', ');return `<a class="cv ${x.conversation_id===id?'on':''}" href="#chat/${x.conversation_id}"><b>${esc(nm)}</b><span class="sm mu">${c.updated_at?new Date(c.updated_at).toLocaleDateString():''}</span>${un[x.conversation_id]?`<span class="cu">${un[x.conversation_id]}</span>`:''}</a>`}).join(''):`<p class="sm mu pad">No conversations yet. Search a username above.</p>`;
+if(!$('#cl'))return;cl.innerHTML=rows.length?rows.map(x=>{const c=x.conversations||{},nm=c.type==='group'?(c.title||'Group'):(names[x.conversation_id]||['?']).join(', ');return `<a class="cv ${x.conversation_id===id?'on':''}" href="#chat/${x.conversation_id}"><b>${esc(nm)}</b><span class="sm mu">${c.updated_at?new Date(c.updated_at).toLocaleDateString():''}</span>${un[x.conversation_id]?`<span class="cu">${un[x.conversation_id]}</span>`:''}</a>`}).join(''):`<p class="sm mu pad">No conversations yet. Search a user above.</p>`;
 if(id)openConv(id)}
+
 async function openConv(id){S.cid=id;const ch=$('#ch'),nm=(document.querySelector(`.cv[href='#chat/${id}'] b`)||{}).textContent||'Chat';
-ch.innerHTML=`<div class="mh"><a class="mu" href="#chat" aria-label="Back">←</a><span>${esc(nm)}</span></div><div class="mm" id="mm"></div><form class="mf" onsubmit="return sendMsg(event)"><input id="mi" maxlength="4000" placeholder="Write a message…" autocomplete="off"><button class="btn">Send</button></form>`;
-if(!sb){(S.demoMsgs[id]||[]).forEach(append);return}
+const peerId = S.convPeers[id];
+ch.innerHTML=`<div class="mh"><div class="row"><a class="mu" href="#chat" aria-label="Back">←</a>${peerId?`<a href="#profile/${esc(peerId)}">${esc(nm)}</a>`:`<span>${esc(nm)}</span>`}</div>${peerId?`<a class="btn g s" href="#profile/${esc(peerId)}">View profile</a>`:''}</div><div class="mm" id="mm"></div><form class="mf" onsubmit="return sendMsg(event)"><input id="mi" maxlength="4000" placeholder="Write a message…" autocomplete="off"><button class="btn">Send</button></form>`;
+if(!sb||!S.uid)return;
 const r=await sb.from('messages').select('id,conversation_id,sender_id,content,created_at,deleted_at').eq('conversation_id',id).order('created_at',{ascending:false}).limit(50);
 const mm=$('#mm');if(!mm||S.cid!==id)return;if(r.error){mm.innerHTML=`<p class="sm" style="color:var(--bad)">Failed to load messages.</p>`;return}
 (r.data||[]).reverse().forEach(append);markRead(id)}
+
 function bub(m,cls=''){return `<div class="bb ${m.sender_id===S.uid?'me':''} ${cls}" id="b${m.id}">${m.deleted_at?'…':esc(m.content)}<small>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`}
 function append(m){const mm=$('#mm');if(!mm||m.conversation_id!==S.cid)return;mm.insertAdjacentHTML('beforeend',bub(m));mm.scrollTop=mm.scrollHeight}
-async function sendMsg(e){e.preventDefault();const i=$('#mi'),c=i.value.trim();if(!c||!S.cid)return false;i.value='';const now=new Date().toISOString();
-if(!sb){const msg={id:'m_'+Date.now(),conversation_id:S.cid,sender_id:S.uid,content:c,created_at:now};S.demoMsgs[S.cid]=S.demoMsgs[S.cid]||[];S.demoMsgs[S.cid].push(msg);const cv=S.demoConvs.find(x=>x.id===S.cid);if(cv)cv.updated_at=now;append(msg);initChat(S.cid);return false}
-const tid='t'+Date.now(),mm=$('#mm');mm.insertAdjacentHTML('beforeend',bub({id:tid,sender_id:S.uid,content:c,created_at:now},'sending'));mm.scrollTop=mm.scrollHeight;
+async function sendMsg(e){e.preventDefault();const i=$('#mi'),c=i.value.trim();if(!c||!S.cid||!sb||!S.uid)return false;i.value='';const now=new Date().toISOString(),tid='t'+Date.now(),mm=$('#mm');
+mm.insertAdjacentHTML('beforeend',bub({id:tid,sender_id:S.uid,content:c,created_at:now},'sending'));mm.scrollTop=mm.scrollHeight;
 const r=await sb.from('messages').insert({conversation_id:S.cid,sender_id:S.uid,content:c,message_type:'text'}).select('id').single(),el=$('#b'+tid);if(!el)return false;el.classList.remove('sending');
 if(r.error){const g=r.error.message||'';el.classList.add('fail');el.insertAdjacentHTML('beforeend',`<small>Failed: ${/rate_limited/.test(g)?'Too many messages.':/messaging_blocked/.test(g)?'Blocked.':'Network error.'}</small>`)}else el.id='b'+r.data.id;return false}
 function markRead(id){if(sb&&S.uid)sb.from('conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',id).eq('user_id',S.uid).then(unreadRefresh)}
 async function unreadRefresh(){if(!sb||!S.uid){S.unread=0;renderTop();return}const r=await sb.rpc('unread_counts');if(!r.error){S.unread=(r.data||[]).reduce((a,x)=>a+Number(x.unread),0);renderTop()}}
 function subMsgs(){if(!sb||!S.uid||S.ch)return;S.ch=sb.channel('msgs-'+S.uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{const m=p.new;if(m.sender_id!==S.uid){if(m.conversation_id===S.cid&&document.visibilityState==='visible'){append(m);markRead(m.conversation_id)}else toast('New message received')}unreadRefresh()}).subscribe()}
-function renderTop(){const el=$('#topAct');if(!el)return;el.innerHTML=S.uid?`<span class="sm mu">${esc(S.me||'')}</span><button class="btn g s" onclick="out()">Log out</button>`:`<button class="btn g s" onclick="goAuth('in')">Log in</button><button class="btn s" onclick="goAuth('up')">Sign up</button>`}
-function render(){renderTop();const [r,p]=location.hash.slice(1).split('/');if(!S.uid&&r!=='auth'){location.hash='auth';$('#app').innerHTML=viewAuth();return}if(r==='auth'){$('#app').innerHTML=viewAuth();return}if(!location.hash||location.hash==='#'){location.replace('#chat')}const [,cid]=location.hash.slice(1).split('/');$('#app').innerHTML=viewChat(cid||p)}
-addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('/');if(S.uid&&h[0]==='chat'&&$('#cl')&&$('#ch')){$('.ms').classList.toggle('open',!!h[1]);document.querySelectorAll('.cv').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#chat/'+h[1]));if(h[1])openConv(h[1]);else{S.cid=null;$('#ch').innerHTML=`<p class="mu pad">Search a username above or pick a conversation.</p>`}}else render()});
+
+function renderTop(){
+  const el=$('#topAct');if(!el)return;
+  el.innerHTML=S.uid
+    ? `<a class="btn g s" href="#chat">Chats${S.unread?` (${S.unread})`:''}</a><a class="btn g s" href="#profile">${esc(S.me||'Profile')}</a><button class="btn g s" onclick="out()">Log out</button>`
+    : `<button class="btn g s" onclick="goAuth('in')">Log in</button><button class="btn s" onclick="goAuth('up')">Sign up</button>`;
+}
+function render(){
+  renderTop();
+  const [r,p]=location.hash.slice(1).split('/');
+  if(!S.uid && r!=='auth'){location.hash='auth';$('#app').innerHTML=viewAuth();return}
+  if(r==='auth'){$('#app').innerHTML=viewAuth();return}
+  if(r==='profile'){$('#app').innerHTML=viewProfile(p);return}
+  if(!location.hash || location.hash==='#'){location.replace('#chat')}
+  const [,cid]=location.hash.slice(1).split('/');
+  $('#app').innerHTML=viewChat(cid||p);
+}
+addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1).split('/');
+  if(S.uid && h[0]==='chat' && $('#cl') && $('#ch')){
+    $('.ms').classList.toggle('open',!!h[1]);
+    document.querySelectorAll('.cv').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#chat/'+h[1]));
+    if(h[1])openConv(h[1]);else{S.cid=null;$('#ch').innerHTML=`<p class="mu pad">Search a user above or pick a conversation.</p>`}
+  }else render();
+});
 if(/otp_expired|access_denied/.test(location.search+location.hash)){A.m='expired';history.replaceState(null,'',location.pathname);location.hash='auth'}
-if(sb){sb.auth.onAuthStateChange(async(ev,s)=>{const u=s&&s.user,prev=S.uid;S.uid=u?u.id:null;S.me=u?((u.user_metadata&&u.user_metadata.username)?'@'+u.user_metadata.username:(u.user_metadata&&u.user_metadata.full_name)||u.email):null;if(S.uid!==prev){S.prof=null;S.cid=null}if(u){if(ev==='PASSWORD_RECOVERY'){A.m='reset';location.hash='auth'}else if(ev==='SIGNED_IN'&&/[?&]code=/.test(location.search)){history.replaceState(null,'',location.pathname);A.m='done';location.hash='auth'}const pr=await sb.from('profiles').select('id,username,full_name').eq('id',u.id).maybeSingle();if(pr.data){S.prof=pr.data;if(pr.data.username)S.me='@'+pr.data.username}unreadRefresh();subMsgs()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}S.unread=0}render()})}
+if(sb){sb.auth.onAuthStateChange(async(ev,s)=>{const u=s&&s.user,prev=S.uid;S.uid=u?u.id:null;S.me=u?((u.user_metadata&&u.user_metadata.username)?'@'+u.user_metadata.username:(u.user_metadata&&u.user_metadata.full_name)||u.email):null;if(S.uid!==prev){S.prof=null;S.cid=null}if(u){if(ev==='PASSWORD_RECOVERY'){A.m='reset';location.hash='auth'}else if(ev==='SIGNED_IN'&&/[?&]code=/.test(location.search)){history.replaceState(null,'',location.pathname);A.m='done';location.hash='auth'}const pr=await sb.from('profiles').select('id,username,full_name,bio').eq('id',u.id).maybeSingle();if(pr.data){S.prof=pr.data;if(pr.data.username)S.me='@'+pr.data.username}unreadRefresh();subMsgs()}else{if(S.ch){sb.removeChannel(S.ch);S.ch=null}S.unread=0}render()})}
 render();
 </script></body></html>
