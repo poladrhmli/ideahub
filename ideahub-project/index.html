@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ChatHub</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ChatHub — Profiles & Messages</title><style>
 :root{--bg:#f6f6f9;--card:#fff;--tx:#17172b;--mu:#6b6b85;--ln:#e6e6ef;--ac:#4338ca;--soft:#eceafc;--onac:#fff;--ok:#12805c;--bad:#c2410c;--r:8px}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0f17;--card:#171722;--tx:#e8e8f4;--mu:#9494b0;--ln:#272736;--ac:#8c80ff;--soft:#23214a;--onac:#12102e}}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 .top{height:54px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
 .logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
 .mk{width:16px;height:16px;border-radius:4px;background:var(--ac);display:inline-block}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .btn{border:0;border-radius:var(--r);padding:8px 13px;font-weight:600;background:var(--ac);color:var(--onac)}
 .btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.g{background:var(--card);color:var(--tx);border:1px solid var(--ln)}.btn.g:hover{background:var(--soft)}
@@ -94,121 +94,149 @@ function viewProfile(targetId){
 async function loadProfile(uid,isMe){
   const box=$('#profBox');
   if(!box||!sb||!S.uid)return;
-  const [pr,flwrs,flwng,isFlw]=await Promise.all([
-    sb.from('profiles').select('id,username,full_name,bio,created_at').eq('id',uid).maybeSingle(),
-    sb.from('user_follows').select('*',{count:'exact',head:true}).eq('following_id',uid),
-    sb.from('user_follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
-    isMe?Promise.resolve({data:null}):sb.from('user_follows').select('follower_id').eq('follower_id',S.uid).eq('following_id',uid).maybeSingle()
-  ]);
-  if(!$('#profBox'))return;
-  if(pr.error||!pr.data){
-    box.innerHTML=`<div class="card"><p class="mu">User not found.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
-    return;
-  }
-  const u=pr.data;
-  if(isMe){S.prof=u;if(u.username)S.me='@'+u.username;renderTop()}
-  const ini=(u.full_name||u.username||'U').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const followersCount=flwrs.count||0;
-  const followingCount=flwng.count||0;
-  const following=!!(isFlw&&isFlw.data);
+  if(!uid){box.innerHTML=`<div class="card"><p class="mu">Profile could not be identified.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;return}
+  box.innerHTML=`<div class="card"><p class="mu sm">Loading profile…</p></div>`;
+  try{
+    const [pr,flwrs,flwng,isFlw]=await Promise.all([
+      sb.from('profiles').select('id,username,full_name,bio,created_at').eq('id',uid).maybeSingle(),
+      sb.from('user_follows').select('*',{count:'exact',head:true}).eq('following_id',uid),
+      sb.from('user_follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
+      isMe?Promise.resolve({data:null,error:null}):sb.from('user_follows').select('follower_id').eq('follower_id',S.uid).eq('following_id',uid).maybeSingle()
+    ]);
+    if(!$('#profBox'))return;
+    if(pr.error)throw pr.error;
+    if(!pr.data){
+      box.innerHTML=`<div class="card"><p class="mu">User not found.</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
+      return;
+    }
+    if(flwrs.error||flwng.error||isFlw.error)throw (flwrs.error||flwng.error||isFlw.error);
+    const u=pr.data;
+    if(isMe){S.prof=u;if(u.username)S.me='@'+u.username;renderTop()}
+    const ini=(u.full_name||u.username||'U').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const followersCount=flwrs.count||0;
+    const followingCount=flwng.count||0;
+    const following=!!(isFlw&&isFlw.data);
+    const joined=u.created_at?new Date(u.created_at).toLocaleDateString():'';
 
-  if(!isMe){
+    if(!isMe){
+      box.innerHTML=`
+        <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
+        <div class="card">
+          <div class="row" style="align-items:flex-start;gap:14px">
+            <div class="av">${esc(ini)}</div>
+            <div style="flex:1;min-width:0">
+              <h2 style="margin:0">${esc(u.full_name||u.username||'User')}</h2>
+              <div class="mu sm">@${esc(u.username||'user')}</div>
+              ${u.bio?`<p style="margin:8px 0">${esc(u.bio)}</p>`:''}
+              <div class="sm mu" style="margin-top:8px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
+              ${joined?`<div class="sm mu">Joined ${esc(joined)}</div>`:''}
+            </div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn ${following?'on':''}" id="flwBtn" onclick="toggleFollow('${esc(u.id)}',${following})">${following?'Following':'Follow'}</button>
+            <button class="btn g" onclick="startDM('${esc(u.id)}')">Message</button>
+          </div>
+          <div id="profile_msg" class="sm mu" role="status" style="margin-top:8px"></div>
+        </div>`;
+      return;
+    }
+
     box.innerHTML=`
       <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
       <div class="card">
-        <div class="row" style="align-items:flex-start;gap:14px">
+        <div class="row" style="gap:14px;margin-bottom:14px;align-items:center">
           <div class="av">${esc(ini)}</div>
-          <div style="flex:1;min-width:0">
+          <div style="min-width:0">
             <h2 style="margin:0">${esc(u.full_name||u.username||'User')}</h2>
             <div class="mu sm">@${esc(u.username||'user')}</div>
-            ${u.bio?`<p style="margin:8px 0">${esc(u.bio)}</p>`:''}
-            <div class="sm mu" style="margin-top:8px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
+            <div class="sm mu" style="margin-top:4px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
+            ${joined?`<div class="sm mu">Joined ${esc(joined)}</div>`:''}
           </div>
         </div>
-        <div class="row" style="margin-top:16px">
-          <button class="btn ${following?'on':''}" id="flwBtn" onclick="toggleFollow('${esc(u.id)}',${following})">${following?'Following':'Follow'}</button>
-          <button class="btn g" onclick="startDM('${esc(u.id)}')">Message</button>
-        </div>
-      </div>`;
-    return;
-  }
-
-  box.innerHTML=`
-    <div class="row" style="margin-bottom:10px"><a class="btn g s" href="#chat">← Back to chats</a></div>
-    <div class="card">
-      <div class="row" style="gap:14px;margin-bottom:14px">
-        <div class="av">${esc(ini)}</div>
-        <div>
-          <h2 style="margin:0">${esc(u.full_name||u.username||'User')}</h2>
-          <div class="mu sm">@${esc(u.username||'user')}</div>
-          <div class="sm mu" style="margin-top:4px"><b>${followersCount}</b> followers · <b>${followingCount}</b> following</div>
-        </div>
+        <h3 style="margin:12px 0 4px">Edit profile</h3>
+        <form onsubmit="return saveProfile(event)">
+          <label for="p_nm">Full name</label>
+          <input id="p_nm" maxlength="60" value="${esc(u.full_name||'')}" placeholder="Your name" required>
+          <label for="p_un">Username</label>
+          <input id="p_un" maxlength="20" value="${esc(u.username||'')}" placeholder="e.g. ali_mammadov" required>
+          <label for="p_bio">Bio</label>
+          <textarea id="p_bio" maxlength="240" placeholder="Write something about yourself…">${esc(u.bio||'')}</textarea>
+          <div id="p_msg" class="sm" style="margin-top:8px" role="status"></div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="p_save">Save changes</button>
+          </div>
+        </form>
       </div>
-      <form onsubmit="return saveProfile(event)">
-        <label for="p_nm">Full name</label>
-        <input id="p_nm" maxlength="60" value="${esc(u.full_name||'')}" placeholder="Your name">
-        <label for="p_un">Username</label>
-        <input id="p_un" maxlength="20" value="${esc(u.username||'')}" placeholder="e.g. ali_mammadov">
-        <label for="p_bio">Bio</label>
-        <textarea id="p_bio" maxlength="240" placeholder="Write something about yourself…">${esc(u.bio||'')}</textarea>
-        <div id="p_msg" class="sm" style="margin-top:8px"></div>
-        <div class="row" style="margin-top:14px">
-          <button class="btn" id="p_save">Save changes</button>
-        </div>
-      </form>
-    </div>
-    <div class="card" style="margin-top:16px;border-color:var(--bad)">
-      <h3 style="margin:0 0 6px;color:var(--bad)">Delete account</h3>
-      <p class="sm mu" style="margin:0 0 12px">This permanently deletes your profile, messages and account. This action cannot be undone.</p>
-      <button class="btn bad s" onclick="deleteAccount()">Delete my account</button>
-    </div>`;
+      <div class="card" style="margin-top:16px;border-color:var(--bad)">
+        <h3 style="margin:0 0 6px;color:var(--bad)">Delete account</h3>
+        <p class="sm mu" style="margin:0 0 12px">This permanently deletes your account. Related records are deleted only if their database foreign keys are configured to cascade.</p>
+        <button class="btn bad s" id="delete_account_btn" onclick="deleteAccount()">Delete my account</button>
+      </div>`;
+  }catch(e){
+    if($('#profBox'))box.innerHTML=`<div class="card"><p style="color:var(--bad)">Could not load profile: ${errMsg(e)}</p><a class="btn g s" href="#chat">← Back to chats</a></div>`;
+  }
 }
-
 async function saveProfile(e){
   e.preventDefault();
   if(!sb||!S.uid)return false;
   const msg=$('#p_msg'),btn=$('#p_save');
-  const nm=($('#p_nm').value||'').trim();
-  const un=($('#p_un').value||'').trim().toLowerCase().replace(/^@/,'');
-  const bio=($('#p_bio').value||'').trim();
+  const nm=($('#p_nm')?.value||'').trim();
+  const un=($('#p_un')?.value||'').trim().toLowerCase().replace(/^@/,'' );
+  const bio=($('#p_bio')?.value||'').trim();
+  if(!msg||!btn)return false;
   if(!nm){msg.style.color='var(--bad)';msg.textContent='Enter your full name.';return false}
   if(!/^[a-z0-9_]{3,20}$/.test(un)){msg.style.color='var(--bad)';msg.textContent='Username: 3-20 lowercase letters, numbers or _.';return false}
-  btn.disabled=true;
-  const r=await sb.from('profiles').update({full_name:nm,username:un,bio:bio,updated_at:new Date().toISOString()}).eq('id',S.uid);
-  btn.disabled=false;
-  if(r.error){msg.style.color='var(--bad)';msg.textContent=errMsg(r.error);return false}
-  S.me='@'+un;
-  if(S.prof){S.prof.full_name=nm;S.prof.username=un;S.prof.bio=bio}
-  renderTop();
-  msg.style.color='var(--ok)';msg.textContent='Profile updated.';
-  toast('Profile saved');
+  btn.disabled=true;msg.style.color='var(--mu)';msg.textContent='Saving…';
+  try{
+    const r=await sb.from('profiles').update({full_name:nm,username:un,bio,updated_at:new Date().toISOString()}).eq('id',S.uid);
+    if(r.error)throw r.error;
+    S.me='@'+un;
+    if(S.prof){S.prof.full_name=nm;S.prof.username=un;S.prof.bio=bio}
+    renderTop();
+    msg.style.color='var(--ok)';msg.textContent='Profile updated successfully.';
+    toast('Profile saved');
+  }catch(e){msg.style.color='var(--bad)';msg.textContent=errMsg(e)}
+  finally{btn.disabled=false}
   return false;
 }
 
 async function toggleFollow(targetId,currentlyFollowing){
-  if(!sb||!S.uid)return;
-  const btn=$('#flwBtn');if(btn)btn.disabled=true;
-  const r=currentlyFollowing
-    ? await sb.from('user_follows').delete().eq('follower_id',S.uid).eq('following_id',targetId)
-    : await sb.from('user_follows').insert({follower_id:S.uid,following_id:targetId});
-  if(r.error){toast('Action failed');if(btn)btn.disabled=false;return}
-  toast(currentlyFollowing?'Unfollowed':'Following');
-  loadProfile(targetId,false);
+  if(!sb||!S.uid||!targetId||targetId===S.uid)return;
+  const btn=$('#flwBtn'),msg=$('#profile_msg');
+  if(btn)btn.disabled=true;
+  try{
+    const r=currentlyFollowing
+      ? await sb.from('user_follows').delete().eq('follower_id',S.uid).eq('following_id',targetId)
+      : await sb.from('user_follows').insert({follower_id:S.uid,following_id:targetId});
+    if(r.error)throw r.error;
+    toast(currentlyFollowing?'Unfollowed':'Following');
+    await loadProfile(targetId,false);
+  }catch(e){
+    if(msg){msg.style.color='var(--bad)';msg.textContent=errMsg(e)}
+    else toast('Follow action failed: '+errMsg(e));
+    if(btn)btn.disabled=false;
+  }
 }
 
 async function deleteAccount(){
   if(!sb||!S.uid)return;
-  const confirmText=prompt('Type DELETE to permanently delete your account:');
+  const btn=$('#delete_account_btn');
+  const confirmText=prompt('This action is permanent. Type DELETE to confirm account deletion:');
   if(confirmText!=='DELETE')return;
-  const r=await sb.rpc('delete_own_account');
-  if(r.error){toast(errMsg(r.error));return}
-  toast('Account deleted');
-  await out();
+  if(btn){btn.disabled=true;btn.textContent='Deleting…'}
+  try{
+    const r=await sb.rpc('delete_own_account');
+    if(r.error)throw r.error;
+    toast('Account deleted');
+    await out();
+  }catch(e){
+    toast('Account deletion failed: '+errMsg(e));
+    if(btn){btn.disabled=false;btn.textContent='Delete my account'}
+  }
 }
-
 function viewChat(id){setTimeout(()=>initChat(id),0);return `<div class="ms ${id?'open':''}"><aside class="side"><div class="sr"><input id="uSearch" placeholder="Search @username or name…" autocomplete="off" oninput="searchUsers(this.value)"><div class="res" id="uRes" hidden></div></div><div class="cl" id="cl"><p class="sm mu pad">Loading…</p></div></aside><section class="ch" id="ch">${id?'':`<p class="mu pad">Search a user above or pick a conversation.</p>`}</section></div>`}
 let stTimer=null;
-function searchUsers(val){clearTimeout(stTimer);const q=val.trim().toLowerCase().replace(/^@/,''),box=$('#uRes');if(!box)return;if(!q){box.hidden=true;box.innerHTML='';return}stTimer=setTimeout(()=>runUserSearch(q),180)}
+function searchUsers(val){clearTimeout(stTimer);const q=val.trim().toLowerCase().replace(/^@/,'').replace(/[^a-z0-9_ ]/g,'').trim(),box=$('#uRes');if(!box)return;if(!q){box.hidden=true;box.innerHTML='';return}stTimer=setTimeout(()=>runUserSearch(q),180)}
 async function runUserSearch(q){
   const box=$('#uRes');if(!box||!sb||!S.uid)return;
   const r=await sb.from('profiles').select('id,username,full_name').or(`username.ilike.%${q}%,full_name.ilike.%${q}%`).neq('id',S.uid).limit(10);
@@ -267,7 +295,7 @@ function subMsgs(){if(!sb||!S.uid||S.ch)return;S.ch=sb.channel('msgs-'+S.uid).on
 function renderTop(){
   const el=$('#topAct');if(!el)return;
   el.innerHTML=S.uid
-    ? `<a class="btn g s" href="#chat">Chats${S.unread?` (${S.unread})`:''}</a><a class="btn g s" href="#profile">${esc(S.me||'Profile')}</a><button class="btn g s" onclick="out()">Log out</button>`
+    ? `<a class="btn g s" href="#chat">Chats${S.unread?` (${S.unread})`:''}</a><a class="btn g s" href="#profile/me">${esc(S.me||'My profile')}</a><button class="btn g s" onclick="out()">Log out</button>`
     : `<button class="btn g s" onclick="goAuth('in')">Log in</button><button class="btn s" onclick="goAuth('up')">Sign up</button>`;
 }
 function render(){
